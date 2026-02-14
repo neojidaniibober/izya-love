@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Изя 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+  color:white;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.container{
+  text-align:center;
+  padding:20px;
+  max-width:400px;
+  width:100%;
+}
+h1{
+  font-size:28px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+.counter{
+  margin:15px 0;
+  font-size:16px;
+  opacity:0.8;
+}
+.buttons{
+  margin-top:20px;
+  position:relative;
+}
+button{
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.yes{
+  background:#ff4b7d;
+  color:white;
+  box-shadow:0 0 15px rgba(255,75,125,0.6);
+}
+.no{
+  background:white;
+  color:#ff4b7d;
+  position:relative;
+}
+.hidden{display:none}
+.final{
+  animation:fadeIn 1s ease forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.8)}
+  to{opacity:1;transform:scale(1)}
+}
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:16px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0}
+}
+.beat{
+  font-size:70px;
+  margin-top:20px;
+  animation:heartbeatGlow 1.2s infinite;
+}
+@keyframes heartbeatGlow{
+  0%{transform:scale(1);text-shadow:0 0 5px rgba(255,75,125,0.5)}
+  25%{transform:scale(1.25);text-shadow:0 0 25px rgba(255,75,125,0.9)}
+  40%{transform:scale(1);text-shadow:0 0 10px rgba(255,75,125,0.6)}
+  60%{transform:scale(1.3);text-shadow:0 0 35px rgba(255,75,125,1)}
+  100%{transform:scale(1);text-shadow:0 0 5px rgba(255,75,125,0.5)}
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="main">
+  <h1>Изя, ты будешь моей Валентинкой? 💌</h1>
+  <div class="counter" id="counter"></div>
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">ДА 💖</button>
+    <button class="no" id="noBtn">НЕТ 🙈</button>
+  </div>
+  <p id="agreementText">
+    Нажав ДА, ты соглашаешься на:
+    <br>🫂 Безлимитные обнимашки
+    <br>🥤 Бесконечная кола
+    <br>😄 Пожизненный запас плохих шуток
+    <br>💍 Право быть моей будущей женой
+    <br><i>Вступает в силу немедленно! 💖</i>
+  </p>
+</div>
+
+<div class="container hidden final" id="final">
+  <h1>Я так и знал 💘</h1>
+  <p id="finalCounter"></p>
+  <div class="beat">❤️</div>
+</div>
+
+<script>
+const loveStartDate = new Date("2026-01-08");
+
+function calculateDays() {
+  const now = new Date();
+  const start = new Date(loveStartDate.getFullYear(), loveStartDate.getMonth(), loveStartDate.getDate());
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = today - start;
+  return Math.floor(diff / (1000 * 60 * 60 * 24));
+}
+
+function updateCounter() {
+  const days = calculateDays();
+  document.getElementById("counter").innerText = days + " дней я влюблён в тебя 💞";
+}
+updateCounter();
+
+const noBtn = document.getElementById("noBtn");
+function moveButton(){
+  const x = Math.random()*200-100;
+  const y = Math.random()*200-100;
+  noBtn.style.transform = `translate(${x}px,${y}px)`;
+}
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerText="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=3+Math.random()*2+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,600);
+
+function sayYes(){
+  document.getElementById("main").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+  const days = calculateDays();
+  document.getElementById("finalCounter").innerText = days + " дней я влюблён в тебя, Изя ❤️";
+  const audio = new Audio("https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg");
+  audio.play();
+  if(navigator.vibrate){
+    navigator.vibrate(200);
+    setTimeout(()=>navigator.vibrate(200),300);
+    setTimeout(()=>navigator.vibrate(200),600);
+  }
+  confetti({particleCount:150,spread:100,origin:{y:0.6}});
+}
+</script>
+
+</body>
+</html>
